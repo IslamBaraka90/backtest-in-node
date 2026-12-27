@@ -35,3 +35,4 @@ This is a teaching project. No investment recommendation or live orders. The [ya
 - `step-08` — Compare against holding and measure the worst fall. Run `node score.js`. The first line is the five-day rule. The second buys and holds one share. Both mark open holdings at the final close without forcing a sale. Cash earns no interest.
 - `step-09` — Compare rolling and expanding practice windows. Run `node windows.js`. Rank the four settings after costs over common dates. Compare actual position sequences to spot duplicate ideas.
 - `step-10` — Refit every twenty sessions without resetting the account. Run `node walk.js`. Seven forward blocks share one cash balance. Open the last 52 sessions only in the final experiment.
+- `step-11` — Purge overlapping answers and check beyond the embargo. Run `node folds.js`. Four folds predict direction. This diagnostic can learn from later examples and cannot stand in for a trading simulation.

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Build a point-in-time backtest in Node.js with The Fintech Builder",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node server.js",
+    "demo": "node verify.js"
   },
   "type": "module",
   "engines": {

@@ -31,3 +31,4 @@ This is a teaching project. No investment recommendation or live orders. The [ya
 - `step-04` — Reject a future filing and load only the known GDP release. Run `node clock.js`. Watch what changes one second before the release in the test.
 - `step-05` — Make one decision at the close and wait for the next open. Run `node signal.js`. Use `node signal.js MSFT` to switch explicitly to the local Yahoo file.
 - `step-06` — Keep only the shares that actually filled. Run `node receipt.js`. The opening bug is isolated. `node receipt.js --bug` deliberately fails an assertion. The 40-share offer is invented, separate from daily data.
+- `step-07` — Carry cash and shares across the ledger. Run `node account.js`. Costs use integer cents. We assume one share is available and model the open as a reference. A two-cent half spread, one cent of slippage and five cents per filled order cost eight cents each way.

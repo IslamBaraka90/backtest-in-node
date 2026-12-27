@@ -20,3 +20,12 @@ test('changing the future cannot change this morning’s order', () => {
   assert.deepEqual(orderAt(after, 10), orderAt(before, 10))
   assert.deepEqual(after.slice(0, 10), before.slice(0, 10))
 })
+
+test('a close equal to its moving average stays in cash', () => {
+  // These September closes are $97.55, $97.43 and $97.49 in practice(14).
+  const decisions = signals(practice(14).bars, 3)
+  const tie = decisions.find(row => row.decided === '2024-09-19')
+  assert.equal(tie.close, 97.49)
+  assert.equal(tie.average, tie.close)
+  assert.equal(tie.target, 0)
+})

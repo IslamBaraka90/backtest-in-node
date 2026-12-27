@@ -65,3 +65,13 @@ The 2024 calendar gives us 252 scheduled sessions. Only the first 200 inform dev
 ## Limits
 
 Research only. No connections to a broker. The unofficial provider can refuse a symbol, change schemas, revise history or return an incomplete record. Its daily candles do not establish real execution. For production, budget for a licensed feed, identifiers across ticker changes, dated corporate actions and delisting outcomes, historical membership and revisions, market calendars and an execution model calibrated against real quotes and fills. Recheck rights and costs with the provider for the intended use.
+
+## Why the last checkpoint changes a tiny comparison
+
+Our teaching account uses whole cents. In the first draft we took the average directly from decimal dollar prices. While checking 100 practice histories we found a case where a price exactly on the line generated a buy. Run `node --test test/signal.test.js` on the finished project to see the regression test.
+
+Follow September 19 on the simulated path from `practice(14)`. The last three closes are $97.55, $97.43 and $97.49. The first two are equally far either side of the third. Their average is exactly $97.49. Adding and removing decimal numbers through the year left a tiny rounding error. JavaScript reported 97.48999999999994, so the earlier version treated $97.49 as higher.
+
+At `step-20`, pass whole-cent prices to the same library. Convert the average back into dollars after the calculation. Keep a fractional cent in the average when it is real. We only take a position strictly above the line. A market quoted in smaller units would need a different price increment.
+
+Compare `git diff step-19 step-20 -- src/signal.js test/signal.test.js`. The first implementation is still visible in the earlier steps. Use the final branch to follow the corrected version in the video.

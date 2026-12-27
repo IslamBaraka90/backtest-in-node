@@ -10,3 +10,11 @@ The [January holdings of the tracking trust](https://www.sec.gov/Archives/edgar/
 A stock can trade after leaving an index. Walgreens left this list in February 2024. Trading in its common stock on Nasdaq ended before the August 28, 2025 open following the acquisition. [Merger filing, item 3.01](https://www.sec.gov/Archives/edgar/data/1618921/000119312525190603/d87240d8k.htm)
 
 The JSON is a teaching reconstruction. It cannot establish which corrections an investor actually saw at any earlier date. A production system also needs versioned company identifiers, announcement timestamps, symbol changes, adjustment history and final shareholder payments. A missing candle is an unresolved data problem.
+
+## Prices and permissions
+
+[2024 US market holiday calendar](https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx)
+
+`node fetch.js MSFT` requests one symbol. If your access allows it, `node collect.js 2024-01-02` requests the list for that date one symbol at a time. `node collect.js year` requests all 33 codes. Failed requests leave existing cache files untouched. Run `node coverage.js 2024-01-02` to list gaps in the local files. Always check the file’s fetchedAt field. Missing data does not prove delisting.
+
+The exercise reads daily open, high, low, close and volume from the provider. It keeps today's historical copy separate from the synthetic practice path. It does not mix adjusted close with other fields. Vendor histories may be restated or split adjusted. We stop an individual replay on a reported in-year split and explicitly exclude cash distributions. This is a price-only illustration. The practice generator borrows the number 33386 from Part 2 as a seed. It creates a new series of daily candles.

@@ -1,0 +1,17 @@
+{
+  "name": "backtest-in-node",
+  "version": "1.0.0",
+  "description": "Build a point-in-time backtest in Node.js with The Fintech Builder",
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "dependencies": {
+    "fintech-algorithms": "0.13.4",
+    "yahoo-finance2": "4.1.0"
+  }
+}

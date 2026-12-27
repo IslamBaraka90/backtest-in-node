@@ -1,0 +1,27 @@
+# Backtest in Node.js
+
+Build one small backtester, one commit at a time. The Fintech Builder, Part 3.
+
+Use Node.js 22 or newer. Run the commands in the project folder. At any numbered tag, run `npm ci` to install the exact dependencies. All the exercises use plain JavaScript modules and the Node test runner.
+
+## Start with an empty folder
+
+```sh
+mkdir backtest-in-node
+cd backtest-in-node
+git init -b main
+npm init -y
+npm pkg set type=module "scripts.test=node --test"
+npm install --save-exact yahoo-finance2@4.1.0 fintech-algorithms@0.13.4
+mkdir src
+mkdir data
+mkdir test
+```
+
+## Scope
+
+This is a teaching project. No investment recommendation or live orders. The [yahoo-finance2](https://github.com/gadicc/yahoo-finance2) package is unofficial. Check provider terms and data rights before using a feed. Plan a budget for a licensed provider, historical constituent changes, corporate actions, delisted instruments and dated revisions before building a production service. Never commit vendor data, credentials or local reports.
+
+## Follow the build
+
+- `step-00` — Bootstrap a small ES module project. Run `node --version` and `npm test`. The first tests arrive with the adapter.

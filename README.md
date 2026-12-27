@@ -36,3 +36,4 @@ This is a teaching project. No investment recommendation or live orders. The [ya
 - `step-09` — Compare rolling and expanding practice windows. Run `node windows.js`. Rank the four settings after costs over common dates. Compare actual position sequences to spot duplicate ideas.
 - `step-10` — Refit every twenty sessions without resetting the account. Run `node walk.js`. Seven forward blocks share one cash balance. Open the last 52 sessions only in the final experiment.
 - `step-11` — Purge overlapping answers and check beyond the embargo. Run `node folds.js`. Four folds predict direction. This diagnostic can learn from later examples and cannot stand in for a trading simulation.
+- `step-12` — Hide every pair of folds and stitch three complete paths. Run `node pairs.js`. The exercise makes 585 predictions for 195 dates. Those dates are reused.

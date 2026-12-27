@@ -25,3 +25,4 @@ This is a teaching project. No investment recommendation or live orders. The [ya
 ## Follow the build
 
 - `step-00` — Bootstrap a small ES module project. Run `node --version` and `npm test`. The first tests arrive with the adapter.
+- `step-01` — Download daily candles with the Yahoo adapter. Run `node fetch.js MSFT`. A live request writes only to your ignored cache. Never use a daily volume to guess what was on offer at one instant.

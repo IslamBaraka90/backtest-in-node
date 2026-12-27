@@ -28,3 +28,4 @@ This is a teaching project. No investment recommendation or live orders. The [ya
 - `step-01` — Download daily candles with the Yahoo adapter. Run `node fetch.js MSFT`. A live request writes only to your ignored cache. Never use a daily volume to guess what was on offer at one instant.
 - `step-02` — Rebuild the Dow membership for each date. Run `node companies.js 2024-01-02`. Try February 26 and November 8. The 33 codes include earlier members. See [the dated records](data/README.md).
 - `step-03` — Check historical coverage and build an offline practice feed. Run `node coverage.js 2024-01-02`. See [price options](data/README.md) for the optional batch command.
+- `step-04` — Reject a future filing and load only the known GDP release. Run `node clock.js`. Watch what changes one second before the release in the test.

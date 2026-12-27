@@ -18,3 +18,9 @@ The JSON is a teaching reconstruction. It cannot establish which corrections an 
 `node fetch.js MSFT` requests one symbol. If your access allows it, `node collect.js 2024-01-02` requests the list for that date one symbol at a time. `node collect.js year` requests all 33 codes. Failed requests leave existing cache files untouched. Run `node coverage.js 2024-01-02` to list gaps in the local files. Always check the file’s fetchedAt field. Missing data does not prove delisting.
 
 The exercise reads daily open, high, low, close and volume from the provider. It keeps today's historical copy separate from the synthetic practice path. It does not mix adjusted close with other fields. Vendor histories may be restated or split adjusted. We stop an individual replay on a reported in-year split and explicitly exclude cash distributions. This is a price-only illustration. The practice generator borrows the number 33386 from Part 2 as a seed. It creates a new series of daily candles.
+
+## Information clocks
+
+The example isolates the [Microsoft filing accepted on July 30, 2024](https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/0000950170-24-087835-index.htm). We use SEC acceptance as a lower bound for this copy. An actual trading system would also need a receipt timestamp and processing latency. The hypothetical bot has no other news source. The filing and GDP examples are separate checks. They do not drive the moving-average rule.
+
+The three estimates of annualized growth in US real GDP in the first quarter of 2024 are the [April release](https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate), [May release](https://www.bea.gov/sites/default/files/2024-05/gdp1q24-2nd.pdf) and [June release](https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-industry). The exercise stops at the third release.

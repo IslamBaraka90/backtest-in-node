@@ -4,6 +4,35 @@ Build one small backtester, one commit at a time. The Fintech Builder, Part 3.
 
 Use Node.js 22 or newer. Run the commands in the project folder. At any numbered tag, run `npm ci` to install the exact dependencies. All the exercises use plain JavaScript modules and the Node test runner.
 
+## Run the finished project
+
+```sh
+git clone https://github.com/IslamBaraka90/backtest-in-node.git
+cd backtest-in-node
+npm ci
+npm test
+npm run demo
+npm start
+```
+
+Open [the workbench](http://127.0.0.1:4321). Use the left and right arrow keys on Replay. Move to January 8 and cover the next open. Predict the order. Step forward and inspect both the cash and the shares. Under Validation, select August 21. The winning setting changed, but did we trade?
+
+Press Ctrl+C to stop the local server. A fresh checkout runs on simulated data with no account, API key or subscription. To try Yahoo, run `node fetch.js MSFT` first, start the server again and switch the feed to MSFT. Keep vendor data private. The full historical roster is included. An empty cache means coverage will be empty until you fetch data.
+
+Use [the field guide](GUIDE.md) for the file map, the two modes, challenges and limits. The full browser interface is included. The tutorial focuses on the Node code behind it.
+
+## Jump to a lesson
+
+```sh
+git tag --list "step-*"
+git switch --detach step-05
+node signal.js
+git diff step-05 step-06 -- src
+git switch main
+```
+
+To keep your changes, start a branch at the checkpoint with `git switch -c my-first-rule step-05` before editing. Save your own work before changing tags.
+
 ## Start with an empty folder
 
 ```sh
@@ -43,3 +72,4 @@ This is a teaching project. No investment recommendation or live orders. The [ya
 - `step-16` — Reproduce the Part 2 coin experiment separately. Run `node coins.js`. See [the original interactive lab](https://thefintechbuilder.com/editorial/how-to-backtest-a-trading-strategy/backtest-lab.html). It uses the whole $10,000 balance, open-to-open periods and a different fee. Its 16 flips and 512 continuations are independent of the one-share candle example.
 - `step-17` — Give the viewer the same results as the command line. Run `node report.js`. The first report contains development rows only. A separate request checks the plan before showing holdout results.
 - `step-18` — Inspect the real workbench in a browser. Run `npm run demo`. Run `npm start` then open [the local viewer](http://127.0.0.1:4321). The frontend is included in `web/` for exploration. Its implementation is outside the video lesson.
+- `step-19` — Run the regression tests and explore the field guide. Run `npm test`. The [field guide](GUIDE.md) includes the file map and practice challenges. No network is required for the test suite.

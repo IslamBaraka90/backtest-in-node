@@ -21,6 +21,9 @@ export function contest(history) {
 
 // Circular blocks keep nearby days together. Every rule gets the same sample of dates.
 export function sampleDates(days, length, random) {
+  if (!Number.isInteger(days) || days < 1 || !Number.isInteger(length) || length < 1) {
+    throw Error('Choose a positive block length and sample size')
+  }
   const picks = []
   while (picks.length < days) {
     const start = Math.floor(random() * days)
